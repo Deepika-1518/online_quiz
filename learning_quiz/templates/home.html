@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block content %}
+    <div class="glass-panel text-center mb-5">
+        <div class="container-fluid py-5">
+            <h1 class="display-3 fw-bold mb-4">Master Your Knowledge</h1>
+            <p class="col-md-8 mx-auto fs-4 mb-5">Challenge yourself with interactive quizzes across multiple categories. Track your progress and climb the leaderboard!</p>
+            {% if current_user.is_authenticated %}
+                <a class="btn btn-primary btn-lg px-5" href="{{ url_for('dashboard') }}">Go to Dashboard</a>
+            {% else %}
+                <div class="d-flex justify-content-center gap-3">
+                    <a class="btn btn-primary btn-lg px-5" href="{{ url_for('register') }}">Get Started</a>
+                    <a class="btn btn-outline-light btn-lg px-5" href="{{ url_for('login') }}">Login</a>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="row g-4 text-center mt-4">
+        <div class="col-md-4">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body">
+                    <h3 class="card-title">Aptitude</h3>
+                    <p class="card-text">Sharpen your logical and quantitative reasoning skills.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body">
+                    <h3 class="card-title">Programming</h3>
+                    <p class="card-text">Test your coding knowledge in various languages and technologies.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body">
+                    <h3 class="card-title">General Knowledge</h3>
+                    <p class="card-text">Expand your awareness of world facts and current affairs.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6 text-center">
+        <div class="card shadow-lg border-0">
+            <div class="card-header bg-success text-white py-4">
+                <h2 class="mb-0">Quiz Completed!</h2>
+            </div>
+            <div class="card-body p-5">
+                <p class="text-muted lead mb-4">You have successfully completed the <strong>{{ result.category.name }}</strong> quiz.</p>
+                
+                <div class="display-1 fw-bold mb-4 text-primary">
+                    {{ result.score }} / {{ result.total_questions }}
+                </div>
+                
+                <p class="fs-4">Your final score is: <span class="badge bg-primary px-3 py-2 rounded-pill">{{ (result.score / result.total_questions * 100)|round(1) }}%</span></p>
+                
+                <hr class="my-5">
+                
+                <div class="d-grid gap-2">
+                    <a href="{{ url_for('dashboard') }}" class="btn btn-primary btn-lg">Back to Dashboard</a>
+                    <a href="{{ url_for('leaderboard') }}" class="btn btn-outline-secondary">View Leaderboard</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

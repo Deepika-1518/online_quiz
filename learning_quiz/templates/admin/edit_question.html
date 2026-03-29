@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card shadow">
+            <div class="card-header bg-primary text-white">
+                <h3 class="mb-0 text-center">Edit Question</h3>
+            </div>
+            <div class="card-body">
+                <form method="POST">
+                    <div class="mb-3">
+                        <label for="category_id" class="form-label">Category</label>
+                        <select class="form-select" id="category_id" name="category_id" required>
+                            {% for cat in categories %}
+                                <option value="{{ cat.id }}" {% if cat.id == question.category_id %}selected{% endif %}>{{ cat.name }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label for="question_text" class="form-label">Question Text</label>
+                        <textarea class="form-control" id="question_text" name="question_text" rows="3" required>{{ question.question_text }}</textarea>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="option1" class="form-label">Option 1</label>
+                            <input type="text" class="form-control" id="option1" name="option1" value="{{ question.option1 }}" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="option2" class="form-label">Option 2</label>
+                            <input type="text" class="form-control" id="option2" name="option2" value="{{ question.option2 }}" required>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="option3" class="form-label">Option 3</label>
+                            <input type="text" class="form-control" id="option3" name="option3" value="{{ question.option3 }}" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="option4" class="form-label">Option 4</label>
+                            <input type="text" class="form-control" id="option4" name="option4" value="{{ question.option4 }}" required>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label for="correct_answer" class="form-label">Correct Answer (Option #)</label>
+                        <select class="form-select" id="correct_answer" name="correct_answer" required>
+                            <option value="1" {% if question.correct_answer == 1 %}selected{% endif %}>Option 1</option>
+                            <option value="2" {% if question.correct_answer == 2 %}selected{% endif %}>Option 2</option>
+                            <option value="3" {% if question.correct_answer == 3 %}selected{% endif %}>Option 3</option>
+                            <option value="4" {% if question.correct_answer == 4 %}selected{% endif %}>Option 4</option>
+                        </select>
+                    </div>
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-primary">Update Question</button>
+                        <a href="{{ url_for('admin_panel') }}" class="btn btn-outline-secondary">Cancel</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
